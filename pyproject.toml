@@ -33,7 +33,6 @@ Documentation = "https://www.structlog.org/"
 Changelog = "https://github.com/hynek/structlog/blob/main/CHANGELOG.md"
 GitHub = "https://github.com/hynek/structlog"
 Funding = "https://github.com/sponsors/hynek"
-Tidelift = "https://tidelift.com?utm_source=lifter&utm_medium=referral&utm_campaign=hynek"
 Mastodon = "https://mastodon.social/@hynek"
 Bluesky = "https://bsky.app/profile/hynek.me"
 Twitter = "https://twitter.com/hynek"
@@ -289,11 +288,6 @@ replacement = 'https://www.structlog.org/en/$HFPR_VERSION/_static/sponsors'
 title = "Variomedia AG"
 url = "https://www.variomedia.de/"
 img = "Variomedia.svg"
-
-[[tool.sponcon.sponsors]]
-title = "Tidelift"
-url = "https://tidelift.com/?utm_source=lifter&utm_medium=referral&utm_campaign=hynek"
-img = "Tidelift.svg"
 
 [[tool.sponcon.sponsors]]
 title = "Kraken Tech"
