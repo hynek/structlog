@@ -13,7 +13,7 @@ import logging
 import logging.config
 
 from collections.abc import Callable
-from typing import Any
+from typing import Any, Literal
 
 import structlog
 
@@ -28,17 +28,25 @@ bls: structlog.stdlib.BoundLogger = structlog.get_logger()
 bls.info("hello", whom="world", x=42, y={})
 
 
-def bytes_dumps(
-    __obj: Any,
+def msgspec_encode(
+    obj: Any,
     /,
-    default: Callable[[Any], Any] | None = None,
-    option: int | None = None,
+    *,
+    enc_hook: Callable[[Any], Any] | None = None,
+    order: Literal["deterministic", "sorted"] | None = None,
 ) -> bytes:
     """
-    Test with orjson's signature taken from
-    <https://github.com/ijl/orjson/blob/master/orjson.pyi>.
+    Test with msgspec.json.encode's signature taken from
+    <https://github.com/msgspec/msgspec/blob/main/src/msgspec/json.pyi>.
     """
     return b"{}"
+
+
+def bytes_dumps(obj: Any, default: Callable[[Any], Any]) -> bytes:
+    """
+    Pass JSONRenderer's *default* on under the name that msgspec uses for it.
+    """
+    return msgspec_encode(obj, enc_hook=default)
 
 
 structlog.configure(

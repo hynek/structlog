@@ -256,7 +256,7 @@ class BytesLogger:
 
     Useful if you follow `current logging best practices
     <logging-best-practices>` together with a formatter that returns bytes
-    (e.g. `orjson <https://github.com/ijl/orjson>`_).
+    (for example, `msgspec <https://github.com/msgspec/msgspec>`_).
 
     Args:
         file: File to print to. (default: `sys.stdout`\ ``.buffer``)
