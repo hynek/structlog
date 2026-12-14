@@ -71,6 +71,7 @@ docs = [
     "sphinx-design",
     "sphinx-copybutton",
     "sphinx-book-theme",
+    "sphinx-llm",
     "sphinx-notfound-page",
     "sphinxcontrib-mermaid",
     "sphinxext-opengraph",

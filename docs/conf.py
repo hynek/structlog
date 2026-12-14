@@ -33,6 +33,7 @@ extensions = [
     "sphinxcontrib.mermaid",
     "sphinxext.opengraph",
     "sphinx_copybutton",
+    "sphinx_llm.txt",
 ]
 
 myst_enable_extensions = [
@@ -109,11 +110,25 @@ html_logo = "_static/structlog_logo.svg"
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
 
+llms_txt_description = metadata.metadata("structlog")["Summary"]
+llms_txt_full_build = True
+# Write one Markdown copy per page (page.md) instead of two.
+llms_txt_suffix_mode = "replace"
+# The Markdown builder can't render these nodes and warns about them.
+llms_txt_suppress_unknown_node_warnings = [
+    "abbreviation",
+    "caption",
+    "mermaid",
+]
+# Links are relative without a canonical URL, so local builds work too.
+markdown_http_base = html_baseurl
+
 htmlhelp_basename = "structlogdoc"
 
 latex_documents = [
     ("index", "structlog.tex", "structlog Documentation", "Author", "manual")
 ]
+
 
 # -- Options for manual page output -------------------------------------------
 
