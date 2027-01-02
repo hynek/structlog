@@ -291,11 +291,6 @@ url = "https://www.variomedia.de/"
 img = "Variomedia.svg"
 
 [[tool.sponcon.sponsors]]
-title = "Kraken Tech"
-url = "https://kraken.tech/"
-img = "Kraken.svg"
-
-[[tool.sponcon.sponsors]]
 title = "Privacy Solutions"
 url = "https://privacy-solutions.org/"
 img = "Privacy-Solutions.svg"
