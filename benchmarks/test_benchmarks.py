@@ -114,6 +114,52 @@ def test_log_event_key_value():
         log.info("request handled")
 
 
+def test_log_event_logfmt():
+    """
+    Benchmark logging a request with LogfmtRenderer.
+    """
+    log = make_logger(
+        structlog.processors.add_log_level,
+        structlog.processors.TimeStamper(fmt="iso", utc=True),
+        structlog.processors.LogfmtRenderer(
+            key_order=["timestamp", "level", "event"]
+        ),
+    ).bind(**KWARGS)
+
+    for _ in range(ROUNDS):
+        log.info("request handled")
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        pytest.param("request_handled", id="plain"),
+        pytest.param("x" * 1024, id="long-plain"),
+        pytest.param("request handled", id="quoted"),
+        pytest.param("request\thandled", id="tab"),
+        pytest.param(r'cannot open "C:\logs\app.log"', id="escaped"),
+        pytest.param("München\tZürich", id="unicode-tab"),
+        pytest.param("invalid\x00input", id="nul"),
+        pytest.param(
+            "Traceback (most recent call last):\n"
+            + '  File "worker.py", line 42, in process\n    process(child)\n'
+            * 20
+            + "ValueError: invalid input",
+            id="traceback",
+        ),
+    ],
+)
+def test_render_logfmt(message):
+    """
+    Measure the cost of quoting and escaping a single logfmt value.
+    """
+    render = structlog.processors.LogfmtRenderer()
+    event_dict = {"event": message}
+
+    for _ in range(ROUNDS):
+        render(None, "info", event_dict)
+
+
 def test_log_event_filtered_out():
     """
     Benchmark a log call that gets dropped by the level filter.
