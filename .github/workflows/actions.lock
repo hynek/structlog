@@ -18,11 +18,11 @@ workflows:
         - 're-actors/alls-green@v1.3.0'
     '.github/workflows/codeql-analysis.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.5'
+        - 'github/codeql-action@v4.39.7'
     '.github/workflows/codspeed.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
-        - 'codspeedhq/action@v5.8.0'
+        - 'codspeedhq/action@v5.8.3'
         - 'hynek/setup-cached-uv@v2.6.0'
     '.github/workflows/pypi-package.yml':
         - 'actions/checkout@v7.0.1'
@@ -33,7 +33,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/zizmor.yml':
         - 'actions/checkout@v7.0.1'
-        - 'zizmorcore/zizmor-action@v0.9.2'
+        - 'zizmorcore/zizmor-action@v0.10.0'
 dependencies:
     'actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8':
         ref: 'v4.2.2'
@@ -97,9 +97,9 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'codspeedhq/action@v5.8.0':
-        ref: 'v5.8.0'
-        commit: 'sha1-b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c'
+    'codspeedhq/action@v5.8.3':
+        ref: 'v5.8.3'
+        commit: 'sha1-01e9a8a1ba73bc29137fe35fcee980e6c565fe16'
         owner_id: 116658140
         repo_id: 561699778
         uses:
@@ -110,14 +110,14 @@ dependencies:
         commit: 'sha1-598d7a875d5620e0457490555b5e18e46082aa47'
         owner_id: 56696274
         repo_id: 617991574
-    'github/codeql-action@33d7b85da1a04171e211befe2c739303b9a4c066':
-        ref: 'v4.39.3'
-        commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
+    'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c':
+        ref: 'v4.39.7'
+        commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         owner_id: 9919
         repo_id: 259445878
-    'github/codeql-action@v4.39.5':
-        ref: 'v4.39.5'
-        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
+    'github/codeql-action@v4.39.7':
+        ref: 'v4.39.7'
+        commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         owner_id: 9919
         repo_id: 259445878
     'hynek/build-and-inspect-python-package@v3.0.2':
@@ -150,10 +150,10 @@ dependencies:
         commit: 'sha1-b5b5b37504aa4183270bd3d855c52a67f212be35'
         owner_id: 46427759
         repo_id: 434447646
-    'zizmorcore/zizmor-action@v0.9.2':
-        ref: 'v0.9.2'
-        commit: 'sha1-1b4550e929643b8b26a62303c6bd64814271a4f1'
+    'zizmorcore/zizmor-action@v0.10.0':
+        ref: 'v0.10.0'
+        commit: 'sha1-1e39f8d373aa54ec2f761ee0c382a90848d21b38'
         owner_id: 210636713
         repo_id: 985558803
         uses:
-            - 'github/codeql-action@33d7b85da1a04171e211befe2c739303b9a4c066'
+            - 'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
