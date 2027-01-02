@@ -70,7 +70,7 @@ class Frame:
 
 
 @dataclass
-class SyntaxError_:  # noqa: N801
+class SyntaxError_:
     """
     Contains detailed information about :exc:`SyntaxError` exceptions.
     """
