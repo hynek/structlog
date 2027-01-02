@@ -12,6 +12,7 @@ import pickle
 import pytest
 import time_machine
 
+from structlog import PrintLogger, wrap_logger
 from structlog.processors import (
     ExceptionRenderer,
     JSONRenderer,
@@ -264,19 +265,26 @@ class TestLogfmtRenderer:
         with pytest.raises(ValueError, match='Invalid key: "invalid key"'):
             LogfmtRenderer()(None, None, event_dict)
 
-    def test_newline_in_value(self):
+    def test_newline_in_value(self, sio):
         """
-        Newlines in values are escaped.
+        A newline and a literal backslash followed by n produce distinct
+        values on the same log line.
         """
-        event_dict = {"with_newline": "some\nvalue"}
+        log = wrap_logger(PrintLogger(sio), processors=[LogfmtRenderer()])
+        log.info("a\nb", literal=r"a\nb")
 
-        rv = LogfmtRenderer()(None, None, event_dict)
-
-        assert r"with_newline=some\nvalue" == rv
+        assert r'literal=a\nb event="a\nb"' + "\n" == sio.getvalue()
 
     @pytest.mark.parametrize(
         ("raw", "escaped"),
         [
+            ("a\tb", r'"a\tb"'),
+            ("a\rb", r'"a\rb"'),
+            ("é\t文", r'"é\t文"'),
+            ("a\u00a0b", "a\u00a0b"),
+            ("\x00\x08\x0c\x1f", r'"\u0000\u0008\u000c\u001f"'),
+            ("\x7f", r'"\u007f"'),
+            ('a\\b\t"c"\r\n', r'"a\\b\t\"c\"\r\n"'),
             # Slash by itself does not need to be escaped.
             (r"a\slash", r"a\slash"),
             # A quote requires quoting, and escaping the quote.
@@ -295,7 +303,8 @@ class TestLogfmtRenderer:
     )
     def test_escaping(self, raw, escaped):
         """
-        Backslashes and quotes are escaped.
+        Quoted values escape backslashes, double quotes, and ASCII control
+        characters.
         """
         rv = LogfmtRenderer()(None, None, {"key": raw})
 

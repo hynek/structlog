@@ -21,6 +21,12 @@ You can find our backwards-compatibility policy [here](https://github.com/hynek/
   This makes `import structlog` significantly faster.
 
 
+### Fixed
+
+- `structlog.processors.LogfmtRenderer` now quotes values that contain ASCII control characters and escapes those characters.
+  [#870](https://github.com/hynek/structlog/pull/870)
+
+
 ## [26.1.0](https://github.com/hynek/structlog/compare/25.5.0...26.1.0) - 2026-06-06
 
 ### Removed

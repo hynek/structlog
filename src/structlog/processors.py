@@ -122,6 +122,42 @@ class KeyValueRenderer:
         )
 
 
+_LOGFMT_CONTROL_ESCAPES: Final = {
+    code: f"\\u{code:04x}" for code in (*range(32), 127)
+}
+
+
+def _quote_logfmt_value(value: str) -> str:
+    """
+    Quote and escape a logfmt value if necessary.
+    """
+    printable = value.isprintable()
+    if " " not in value and "=" not in value and '"' not in value:
+        if printable:
+            return value
+
+        # isprintable() also rejects non-ASCII characters such as
+        # non-breaking spaces that logfmt allows without quotes.
+        if not value.isascii() and not any(
+            chr(c) in value for c in _LOGFMT_CONTROL_ESCAPES
+        ):
+            return value
+
+    if "\\" in value:
+        value = value.replace("\\", "\\\\")
+    if '"' in value:
+        value = value.replace('"', '\\"')
+    if not printable:
+        # Reserve translate() for uncommon escapes to keep tracebacks fast.
+        for char, escape in (("\n", r"\n"), ("\r", r"\r"), ("\t", r"\t")):
+            if char in value:
+                value = value.replace(char, escape)
+        if not value.isprintable():
+            value = value.translate(_LOGFMT_CONTROL_ESCAPES)
+
+    return f'"{value}"'
+
+
 class LogfmtRenderer:
     """
     Render ``event_dict`` using the logfmt_ format.
@@ -149,6 +185,10 @@ class LogfmtRenderer:
         ValueError: If a key contains non-printable or whitespace characters.
 
     .. versionadded:: 21.5.0
+
+    .. versionchanged:: 27.1.0
+        The renderer now quotes values that contain ASCII control characters
+        and escapes those characters.
     """
 
     bool_as_flag: bool
@@ -182,19 +222,7 @@ class LogfmtRenderer:
                     continue
                 value = "true" if value else "false"
 
-            value = str(value)
-            backslashes_need_escaping = (
-                " " in value or "=" in value or '"' in value
-            )
-            if backslashes_need_escaping and "\\" in value:
-                value = value.replace("\\", "\\\\")
-
-            value = value.replace('"', '\\"').replace("\n", "\\n")
-
-            if backslashes_need_escaping:
-                value = f'"{value}"'
-
-            elements.append(f"{key}={value}")
+            elements.append(f"{key}={_quote_logfmt_value(str(value))}")
 
         return " ".join(elements)
 
