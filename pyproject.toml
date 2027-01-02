@@ -220,7 +220,7 @@ ignore_errors = true
 # Analyze everything for LSP, but only complain about typing examples.
 [[tool.ty.overrides]]
 rules.all = "ignore"
-include = ["src", "tests", "benchmarks"]
+include = ["src", "tests", "benchmarks", "docs"]
 
 
 [tool.pyrefly]

@@ -7,6 +7,8 @@ import os
 
 from importlib import metadata
 
+from docutils import nodes
+
 
 # Set canonical URL from the Read the Docs Domain
 html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "")
@@ -115,11 +117,7 @@ llms_txt_full_build = True
 # Write one Markdown copy per page (page.md) instead of two.
 llms_txt_suffix_mode = "replace"
 # The Markdown builder can't render these nodes and warns about them.
-llms_txt_suppress_unknown_node_warnings = [
-    "abbreviation",
-    "caption",
-    "mermaid",
-]
+llms_txt_suppress_unknown_node_warnings = ["caption", "mermaid"]
 # Links are relative without a canonical URL, so local builds work too.
 markdown_http_base = html_baseurl
 
@@ -176,3 +174,24 @@ intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
     "rich": ("https://rich.readthedocs.io/en/stable/", None),
 }
+
+
+# sphinx-markdown-builder 0.6.11 can't render abbreviation nodes, so the
+# Markdown pages lose the keyword-only "*" in signatures. Remove
+# _keep_children(), setup(), and the import of nodes once a release contains
+# https://github.com/liran-funaro/sphinx-markdown-builder/pull/93
+def _keep_children(self, node):
+    """
+    Render only the children of *node*.
+    """
+
+
+def setup(app):
+    """
+    Keep the keyword-only "*" in the signatures of the Markdown pages.
+    """
+    app.add_node(
+        nodes.abbreviation,
+        override=True,
+        markdown=(_keep_children, _keep_children),
+    )
