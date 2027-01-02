@@ -40,8 +40,8 @@ Here are a few hints how to get the best performance out of *structlog* in produ
   You can still configure `logging` for packages that you don't control, but avoid it for your *own* log entries.
 
 - Configure {class}`~structlog.processors.JSONRenderer` to use a faster JSON serializer than the standard library.
-  Possible alternatives are, among others, [*msgspec*], [*pydantic-core*] (if you use Pydantic anyway), or [RapidJSON](https://pypi.org/project/python-rapidjson/).
-  *msgspec* and *pydantic-core* need a small wrapper like the one in the example below.
+  Possible alternatives are, among others, [*msgspec*], [*jiter*], or [RapidJSON](https://pypi.org/project/python-rapidjson/).
+  *msgspec* and *jiter* need a small wrapper like the one in the example below.
 
 - Be conscious about whether and how you use *structlog*'s *asyncio* support.
   While it's true that moving log processing into separate threads prevents your application from hanging, it also comes with a performance cost.
@@ -90,7 +90,7 @@ It has the following properties:
 - Renders the log entries as JSON using [*msgspec*] which is faster than *plain* logging in {mod}`logging`.
   {class}`~structlog.processors.JSONRenderer` passes its fallback function for unknown types as `default`.
   *msgspec* calls this argument `enc_hook`, so `dumps` translates the name.
-  For `pydantic_core.to_json()`, the name is `fallback`.
+  For `jiter.to_json()`, the name is `fallback`.
 - Uses {class}`structlog.BytesLoggerFactory` because *msgspec* returns bytes.
   That saves encoding ping-pong.
 
@@ -104,5 +104,5 @@ Therefore a log entry might look like this:
 
 If you need standard library support for external projects, you can either just use a JSON formatter like [*python-json-logger*](https://pypi.org/project/python-json-logger/), or pipe them through *structlog* as documented in {doc}`standard-library`.
 
+[*jiter*]: https://pypi.org/project/jiter/
 [*msgspec*]: https://github.com/msgspec/msgspec
-[*pydantic-core*]: https://pypi.org/project/pydantic-core/
